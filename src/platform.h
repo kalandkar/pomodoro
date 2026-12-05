@@ -235,11 +235,31 @@ inline bool daemon_is_running() {
 }
 
 // --- Notifications & Sound ---
+#ifndef _WIN32
+inline std::string shell_quote_single(const std::string& s) {
+    std::string out = "'";
+    for (char c : s) {
+        if (c == '\'') {
+            out += "'\\''";
+        } else {
+            out += c;
+        }
+    }
+    out += "'";
+    return out;
+}
+#endif
+
 inline void play_sound(const std::string& path) {
 #ifdef _WIN32
     PlaySoundA(path.c_str(), NULL, SND_FILENAME | SND_ASYNC);
 #else
-    std::string cmd = "paplay '" + path + "' >/dev/null 2>&1 &";
+    const std::string qpath = shell_quote_single(path);
+    std::string cmd =
+        "if command -v pw-play >/dev/null 2>&1; then pw-play " + qpath +
+        "; elif command -v paplay >/dev/null 2>&1; then paplay " + qpath +
+        "; elif command -v aplay >/dev/null 2>&1; then aplay -q " + qpath +
+        "; fi >/dev/null 2>&1 &";
     if (std::system(cmd.c_str()) != 0) {}
 #endif
 }

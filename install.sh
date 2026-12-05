@@ -96,6 +96,10 @@ check_deps() {
         missing=1
     fi
 
+    if ! check_cmd pw-play && ! check_cmd paplay && ! check_cmd aplay; then
+        warn "No audio player found (pw-play, paplay, or aplay); sounds will be silent"
+    fi
+
     return $missing
 }
 
@@ -106,32 +110,58 @@ install_deps() {
         distro="${ID:-unknown}"
     fi
 
+    local has_audio_player=0
+    if check_cmd pw-play || check_cmd paplay || check_cmd aplay; then
+        has_audio_player=1
+    fi
+
     info "Installing build dependencies for $distro (requires sudo)"
     case "$distro" in
         ubuntu|debian|linuxmint|pop|kali|raspbian)
+            local pkgs=(build-essential pkg-config libgtk-3-dev libappindicator3-dev libnotify-bin)
             sudo apt update
-            sudo apt install -y build-essential pkg-config \
-                libgtk-3-dev libappindicator3-dev \
-                libnotify-bin pulseaudio-utils
+            if [ "$has_audio_player" -eq 0 ]; then
+                if apt-cache show pipewire-bin >/dev/null 2>&1; then
+                    pkgs+=(pipewire-bin)
+                else
+                    pkgs+=(pulseaudio-utils)
+                fi
+            fi
+            sudo apt install -y "${pkgs[@]}"
             ;;
         fedora|rhel|centos|rocky|almalinux)
-            sudo dnf install -y gcc-c++ make pkgconf-pkg-config \
-                gtk3-devel libappindicator-gtk3-devel \
-                libnotify pulseaudio-utils
+            local pkgs=(gcc-c++ make pkgconf-pkg-config gtk3-devel libappindicator-gtk3-devel libnotify)
+            if [ "$has_audio_player" -eq 0 ]; then
+                if dnf info -q pipewire-utils >/dev/null 2>&1; then
+                    pkgs+=(pipewire-utils)
+                else
+                    pkgs+=(pulseaudio-utils)
+                fi
+            fi
+            sudo dnf install -y "${pkgs[@]}"
             ;;
         arch|manjaro|endeavouros)
-            sudo pacman -S --needed --noconfirm base-devel pkgconf \
-                gtk3 libappindicator-gtk3 libnotify libpulse
+            local pkgs=(base-devel pkgconf gtk3 libappindicator-gtk3 libnotify)
+            if [ "$has_audio_player" -eq 0 ]; then
+                pkgs+=(pipewire)
+            fi
+            sudo pacman -S --needed --noconfirm "${pkgs[@]}"
             ;;
         opensuse*|suse*)
-            sudo zypper install -y gcc-c++ make pkg-config \
-                gtk3-devel libappindicator3-devel \
-                libnotify-tools pulseaudio-utils
+            local pkgs=(gcc-c++ make pkg-config gtk3-devel libappindicator3-devel libnotify-tools)
+            if [ "$has_audio_player" -eq 0 ]; then
+                if zypper info pipewire-tools >/dev/null 2>&1; then
+                    pkgs+=(pipewire-tools)
+                else
+                    pkgs+=(pulseaudio-utils)
+                fi
+            fi
+            sudo zypper install -y "${pkgs[@]}"
             ;;
         *)
             warn "Unknown distro '$distro'. Install manually:"
             echo "    g++, pkg-config, GTK 3 dev, libappindicator dev,"
-            echo "    notify-send, paplay"
+            echo "    notify-send, pw-play (or paplay / aplay)"
             return 1
             ;;
     esac
