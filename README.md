@@ -163,6 +163,18 @@ log         = true
 Bundled sounds live alongside the binaries in a `sounds/` directory.
 To change them, drop your own WAV files into that directory or set absolute paths in the config file.
 
+## Upgrading / Troubleshooting
+
+### Restoring Sound After a Linux Distro Upgrade
+
+If Pomodoro stops playing sounds after an OS upgrade (for example, Ubuntu 22.04 → 24.04 switching from PulseAudio to PipeWire), re-run the installer to rebuild against updated system libraries and restart the daemon:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kalandkar/pomodoro/main/install.sh | bash
+pkill -x pomodoro 2>/dev/null || true
+pomodoro --daemon
+```
+
 ## Uninstall
 
 ### 🐧 Linux & macOS
