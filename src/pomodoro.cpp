@@ -290,7 +290,9 @@ struct Config
 // ============================================================================
 //  Tray indicator lifecycle: spawn as child, die when daemon dies
 // ============================================================================
+#ifndef _WIN32
 static pid_t g_tray_pid = -1;
+#endif
 
 static void launch_tray_indicator() {
     std::filesystem::path tray_path = platform::get_exe_dir() / "pomodoro_tray_indicator";
