@@ -15,6 +15,13 @@ add_executable(pomodoro_tray_indicator src/pomodoro_tray_indicator.cpp)
 
 # Platform-specific configurations
 if(WIN32)
+    # Tell the linker to statically link the GCC and C++ runtimes
+    if(MINGW)
+        target_link_options(pomodoro PRIVATE -static -static-libgcc -static-libstdc++)
+        target_link_options(pomo PRIVATE -static -static-libgcc -static-libstdc++)
+        target_link_options(pomodoro_tray_indicator PRIVATE -static -static-libgcc -static-libstdc++)
+    endif()
+
     # Windows requires winmm for PlaySound, and shell32 for ShellExecute
     target_link_libraries(pomodoro PRIVATE winmm)
     target_link_libraries(pomo PRIVATE winmm)
