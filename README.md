@@ -1,6 +1,6 @@
 # Pomodoro
 
-[![Latest release](https://img.shields.io/github/v/release/kaustubh-26/pomodoro)](https://github.com/kaustubh-26/pomodoro/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/kalandkar/pomodoro)](https://github.com/kalandkar/pomodoro/releases/latest)
 
 A minimalist, cross-platform Pomodoro timer for the terminal, written in C++20.
 Includes a system-tray indicator, a live attached client (`pomo`),
@@ -56,7 +56,7 @@ desktop notifications, session logging, and custom per-phase sounds.
 To install Pomodoro, run the following command in your terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kaustubh-26/pomodoro/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/kalandkar/pomodoro/main/install.sh | bash
 ```
 
 The script detects your distro, offers to install build dependencies (GTK 3, AppIndicator, etc.), downloads the source, builds it, and installs the binaries to ~/.local/bin.
@@ -65,7 +65,7 @@ The script detects your distro, offers to install build dependencies (GTK 3, App
 To install Pomodoro on Windows, open PowerShell (not Command Prompt) and run:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/kaustubh-26/pomodoro/main/install.ps1 | iex"
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/kalandkar/pomodoro/main/install.ps1 | iex"
 ```
 
 (Note: If Windows Defender prompts you, click More info → Run anyway. This is a standard false positive for scripts that download and install software.)
@@ -84,7 +84,7 @@ Prerequisites
 
 #### Using CMake (Recommended)
 ```bash
-git clone https://github.com/kaustubh-26/pomodoro.git
+git clone https://github.com/kalandkar/pomodoro.git
 cd pomodoro
 mkdir build && cd build
 cmake ..
@@ -180,7 +180,7 @@ pomodoro --daemon
 ### 🐧 Linux & macOS
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kaustubh-26/pomodoro/main/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/kalandkar/pomodoro/main/uninstall.sh | bash
 ```
 
 #### From a cloned repo:
@@ -194,7 +194,7 @@ curl -fsSL https://raw.githubusercontent.com/kaustubh-26/pomodoro/main/uninstall
 Open PowerShell (not Command Prompt) and run:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/kaustubh-26/pomodoro/main/uninstall.ps1 | iex"
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/kalandkar/pomodoro/main/uninstall.ps1 | iex"
 ```
 
 #### From a cloned repo:
